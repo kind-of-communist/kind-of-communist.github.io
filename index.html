@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What kind of communist are you?</title>
-<meta name="description" content="23 statements, eleven communist traditions. Find the one you're closest to.">
+<meta name="description" content="23 statements, eleven communist traditions. Find the one you’re closest to.">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="What kind of communist are you?">
-<meta property="og:description" content="23 statements, eleven communist traditions. Find the one you're closest to.">
+<meta property="og:description" content="23 statements, eleven communist traditions. Find the one you’re closest to.">
 <meta property="og:image" content="https://kind-of-communist.github.io/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -61,8 +61,8 @@ summary{cursor:pointer;font-weight:700;padding:.85rem 0}
 details dl{padding-bottom:1.25rem}
 .acts{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;padding-top:2rem}
 .acts .main{background:var(--red);color:#fff}.acts .main:hover{background:var(--deep)}
-#share{width:100%;font:inherit;padding:.75rem;border:1px solid var(--mute);border-radius:4px;margin-top:.5rem;resize:vertical}
-#copied:not(:empty){margin-top:1rem}
+#share{display:block;width:100%;font:inherit;color:inherit;background:var(--soft);padding:1rem;border:0;border-left:4px solid var(--red);border-radius:0;resize:none;overflow:hidden}
+#sharing .acts{padding-top:1rem;gap:.75rem}
 .runner{border-top:1px solid #ddd2d5;padding:1.25rem 0}.runner h4{font-size:1.25rem;margin:0;display:flex;justify-content:space-between;gap:1rem}.runner p{margin:.35rem 0 0}
 footer{padding:2.5rem 0 3.5rem}
 </style>
@@ -71,9 +71,9 @@ footer{padding:2.5rem 0 3.5rem}
 <main>
 <div id="intro" class="poster"><div class="wrap">
   <h1>What kind of communist are you?</h1>
-  <p>Communists have spent more than a century disagreeing with each other. React to 23 statements and see which of eleven traditions you'd have sided with, or whether you're a communist at all.</p>
+  <p>Communists have spent more than a century disagreeing with each other. React to 23 statements and see which of eleven traditions you’d have sided with, or whether you’re a communist at all.</p>
   <button class="main" id="start">Start the quiz</button>
-  <p style="font-size:1rem">Takes about four minutes. Your answers aren't saved or sent anywhere.</p>
+  <p style="font-size:1rem">Takes about four minutes. Your answers aren’t saved or sent anywhere.</p>
 </div></div>
 
 <div id="quiz" class="poster" hidden><div class="wrap">
@@ -87,15 +87,16 @@ footer{padding:2.5rem 0 3.5rem}
 <div id="result" hidden>
   <div class="head"><div class="wrap"><p id="lead"></p><h2 id="name" tabindex="-1"></h2><p id="tag"></p></div></div>
   <div class="wrap">
+    <section class="part" id="sharing"><h3>Here’s what you’ll share</h3>
+      <textarea id="share" readonly aria-label="Your result as text"></textarea>
+      <div class="acts"><button class="main" id="post" hidden>Share my result</button><button class="main" id="copy">Copy my result</button><span id="copied" role="status"></span></div></section>
     <section class="part" id="about"></section>
     <section class="part" id="runners"></section>
     <section class="part" id="matches"><h3>How close you are to each</h3><div id="bars"></div>
       <p class="note">100% means you answered every statement the way that tradition typically would.</p></section>
     <section class="part" id="friction"></section>
     <section class="part"><h3>The eleven traditions</h3><div id="guide"></div></section>
-    <div class="acts"><button class="main" id="post" hidden>Share my result</button><button class="main" id="copy">Copy my result</button><button class="text" id="again">Retake the quiz</button></div>
-    <div id="copied" role="status"></div>
-    <textarea id="share" rows="7" readonly aria-label="Your result as text" hidden></textarea>
+    <div class="acts"><button class="text" id="again">Retake the quiz</button></div>
     <footer class="note">Each tradition is scored on a simplified version of its usual positions. Real members argue about all of them, so treat this as a starting point for reading.</footer>
   </div>
 </div>
@@ -106,12 +107,12 @@ const LABELS=["Strongly disagree","Disagree","Neutral","Agree","Strongly agree"]
 // Order of the stance numbers in STATEMENTS below follows this list.
 const KINDS=[
 {name:"Marxist-Leninist",tag:"Build the party, take the state, build socialism.",
- idea:"A disciplined vanguard party leads the working class to power, then uses a workers' state and central planning to build socialism, in one country if need be.",
+ idea:"A disciplined vanguard party leads the working class to power, then uses a workers’ state and central planning to build socialism, in one country if need be.",
  who:"Joseph Stalin, who codified it; Ho Chi Minh; Fidel Castro",
  critics:"One-party rule crushed dissent, and under Stalin it brought mass terror, forced labour and famine.",
  read:"Lenin, The State and Revolution (1917)"},
 {name:"Trotskyist",tag:"The revolution is international, and it was betrayed.",
- idea:"Socialism can't survive isolated in one country, so revolution has to spread. The Soviet Union was a workers' state captured by a bureaucracy.",
+ idea:"Socialism can’t survive isolated in one country, so revolution has to spread. The Soviet Union was a workers’ state captured by a bureaucracy.",
  who:"Leon Trotsky, James P. Cannon, Ernest Mandel",
  critics:"Trotsky helped build the repressive state he later condemned, and the movement is known for its endless splits.",
  read:"Trotsky, The Revolution Betrayed (1937)"},
@@ -121,7 +122,7 @@ const KINDS=[
  critics:"The Great Leap Forward led to a famine that killed tens of millions, and the Cultural Revolution to mass persecution.",
  read:"Mao, On Contradiction (1937)"},
 {name:"Luxemburgist",tag:"Freedom is for the one who thinks differently.",
- idea:"Revolution grows out of mass strikes and workers' own experience. A party should help that along without commanding it, and socialism needs open democracy.",
+ idea:"Revolution grows out of mass strikes and workers’ own experience. A party should help that along without commanding it, and socialism needs open democracy.",
  who:"Rosa Luxemburg, Karl Liebknecht, Paul Frölich",
  critics:"Leninists say it trusts spontaneity too much and point to the crushed Berlin uprising of January 1919.",
  read:"Luxemburg, The Mass Strike (1906)"},
@@ -129,7 +130,7 @@ const KINDS=[
  idea:"Workers must free themselves through councils they run directly. Parties, parliaments and official unions end up ruling over them, and the Soviet Union was state capitalism.",
  who:"Anton Pannekoek, Otto Rühle, Paul Mattick",
  critics:"Councils have tended to be short-lived, and critics say refusing parties and unions leaves workers without lasting organisation.",
- read:"Pannekoek, Workers' Councils (1940s)"},
+ read:"Pannekoek, Workers’ Councils (1940s)"},
 {name:"Bordigist",tag:"The programme is correct. The vote is irrelevant.",
  idea:"Communism means abolishing money, wages and the market, and the party exists to guard that programme. Majorities, elections and broad fronts only dilute it.",
  who:"Amadeo Bordiga, Bruno Maffi",
@@ -138,7 +139,7 @@ const KINDS=[
 {name:"Anarcho-communist",tag:"No bosses, no state, no waiting.",
  idea:"Abolish capitalism and the state together. Free communes federate from below and share goods according to need, with no transitional government.",
  who:"Peter Kropotkin, Errico Malatesta, Emma Goldman",
- critics:"Marxists argue that a revolution without a state can't defend itself or coordinate a large economy.",
+ critics:"Marxists argue that a revolution without a state can’t defend itself or coordinate a large economy.",
  read:"Kropotkin, The Conquest of Bread (1892)"},
 {name:"Eurocommunist",tag:"Win the majority, keep the ballot box.",
  idea:"Reach socialism through elections, broad alliances and civil liberties, independent of Moscow. Democracy is part of the goal as well as the route.",
@@ -146,14 +147,14 @@ const KINDS=[
  critics:"Other communists say it drifted into ordinary social democracy and gave up on ending capitalism.",
  read:"Carrillo, Eurocommunism and the State (1977)"},
 {name:"Autonomist",tag:"Refuse the work, and the system stops.",
- idea:"Workers' own resistance drives history, outside parties and unions. The struggle includes housework, study and unemployment, and refusing work is part of it.",
+ idea:"Workers’ own resistance drives history, outside parties and unions. The struggle includes housework, study and unemployment, and refusing work is part of it.",
  who:"Mario Tronti, Antonio Negri, Silvia Federici",
  critics:"Critics say it sees revolution in every act of refusal and has no clear plan for taking or replacing power.",
  read:"Tronti, Workers and Capital (1966)"},
 {name:"Degrowth communist",tag:"Shared abundance, smaller economy.",
  idea:"Endless growth is wrecking the planet, under any system. Put essentials into democratic common ownership, and have rich countries produce and consume less.",
- who:"Kohei Saito; it draws on Karl Marx's late notebooks",
- critics:"Other Marxists dispute that reading of Marx and say workers won't rally behind having less.",
+ who:"Kohei Saito; it draws on Karl Marx’s late notebooks",
+ critics:"Other Marxists dispute that reading of Marx and say workers won’t rally behind having less.",
  read:"Saito, Slow Down (English edition, 2024)"},
 {name:"Gramscian",tag:"Win the culture before you win the state.",
  idea:"In the West, capitalism rules through consent as well as force. Communists have to build a broad alliance and win the battle of ideas in schools, media and everyday life, with a party to hold it together.",
@@ -162,7 +163,7 @@ const KINDS=[
  read:"Gramsci, Selections from the Prison Notebooks (English edition, 1971)"}
 ];
 
-// First two decide whether you're a communist at all; they don't affect the ranking.
+// First two decide whether you’re a communist at all; they don’t affect the ranking.
 const GATES=["Factories, land and other major productive property should be owned in common, not privately.",
 "The long-term goal should be a society without classes."];
 
@@ -181,13 +182,13 @@ const STATEMENTS=[
 ["Capitalism can be replaced mainly by winning elections.",[-1,-2,-2,-1,-2,-2,-2,2,-2,0,-1]],
 ["The Soviet Union under Stalin was genuinely socialist.",[2,-2,1,-2,-2,-2,-2,-2,-2,-2,0]],
 ["People in rich countries need to consume less overall, even in a fair society.",[-1,-1,0,0,0,1,1,0,0,2,0]],
-["Workers' councils should hold all the power, with no party or union above them.",[-2,-1,-2,1,2,-2,1,-2,1,0,0]],
-["It's worth forming broad alliances with progressives who aren't communists.",[1,-1,1,-1,-2,-2,-1,2,-1,2,2]],
+["Workers’ councils should hold all the power, with no party or union above them.",[-2,-1,-2,1,2,-2,1,-2,1,0,0]],
+["It’s worth forming broad alliances with progressives who aren’t communists.",[1,-1,1,-1,-2,-2,-1,2,-1,2,2]],
 ["A revolution is right because its programme is right, whether or not most people vote for it.",[1,0,0,-2,-2,2,-2,-2,-1,-2,-2]],
 ["Unpaid housework, study and unemployment matter as much to class struggle as the factory does.",[-1,0,0,-1,-1,-2,1,0,2,1,1]],
 ["The state should be abolished right away and replaced by free, federated communes.",[-2,-2,-2,-2,0,-2,2,-2,1,-1,-2]],
 ["A new elite can form inside a ruling communist party, so the masses must keep rising up against it.",[-1,0,2,0,-1,-1,-1,-2,0,-1,0]],
-["The Soviet Union's planned economy was worth defending, even though a bureaucracy had stolen power.",[-1,2,0,0,-2,-2,-2,0,-2,-1,0]],
+["The Soviet Union’s planned economy was worth defending, even though a bureaucracy had stolen power.",[-1,2,0,0,-2,-2,-2,0,-2,-1,0]],
 ["Compromising on principles to grow a movement does more harm than staying small.",[-1,1,0,0,1,2,0,-2,0,-1,-1]],
 ["Before taking power, communists must win the battle of ideas in schools, media and culture.",[0,-1,1,0,0,-2,0,1,-1,1,2]]
 ];
@@ -208,7 +209,7 @@ function score(answers){
 
 if(typeof document!=="undefined"){
 const $=id=>document.getElementById(id), ALL=[...GATES,...STATEMENTS.map(s=>s[0])];
-// Share the address the quiz is hosted at; the last three parts drop Cloudflare's per-deployment prefix.
+// Share the address the quiz is hosted at; the last three parts drop Cloudflare’s per-deployment prefix.
 const PAGE=/\.(pages\.dev|github\.io)$/.test(location.hostname)?`https://${location.hostname.split(".").slice(-3).join(".")}/`:"https://kind-of-communist.github.io/";
 let answers,at,summary="";
 const ranks=l=>l.map(x=>`• ${KINDS[x.i].name}: ${x.pct}%`).join("\n");
@@ -224,17 +225,18 @@ function ask(){
 }
 function answer(v){answers[at]=v;if(++at<ALL.length)ask();else finish()}
 function begin(){answers=Array(ALL.length).fill(null);at=0;show("quiz");ask()}
+const fit=()=>{const b=$("share");b.style.height="auto";b.style.height=b.scrollHeight+"px"};addEventListener("resize",fit);
 function finish(){
   const r=score(answers),top=KINDS[r.ranked[0].i],three=r.ranked.slice(0,3);
-  $("matches").hidden=r.type==="unsure";$("friction").innerHTML=$("runners").innerHTML="";$("copied").textContent="";$("share").hidden=true;
+  $("matches").hidden=r.type==="unsure";$("friction").innerHTML=$("runners").innerHTML="";$("copied").textContent="";
   if(r.type==="match"){
-    $("lead").textContent="You're closest to being a";$("name").textContent=top.name;$("tag").textContent=top.tag;
+    $("lead").textContent="You’re closest to being a";$("name").textContent=top.name;$("tag").textContent=top.tag;
     if(/^[AE]/.test(top.name))$("lead").textContent+="n";
     $("about").innerHTML=facts(top);
     $("runners").innerHTML="<h3>Your next closest</h3>"+runners(three.slice(1),2);
     const clash=STATEMENTS.map(([t,s],q)=>({t,a:answers[q+2],s:s[r.ranked[0].i]})).filter(x=>x.a!==null&&Math.abs(x.a-x.s)>=2&&x.a*x.s<=0)
       .sort((x,y)=>Math.abs(y.a-y.s)-Math.abs(x.a-x.s)).slice(0,3);
-    if(clash.length)$("friction").innerHTML=`<h3>Where you'd start an argument</h3><dl>${clash.map(c=>`<dt>${c.t}</dt><dd>You: ${LABELS[c.a+2].toLowerCase()}. Typical ${top.name}: ${LABELS[c.s+2].toLowerCase()}.</dd>`).join("")}</dl>`;
+    if(clash.length)$("friction").innerHTML=`<h3>Where you’d start an argument</h3><dl>${clash.map(c=>`<dt>${c.t}</dt><dd>You: ${LABELS[c.a+2].toLowerCase()}. Typical ${top.name}: ${LABELS[c.s+2].toLowerCase()}.</dd>`).join("")}</dl>`;
     summary="☭ What kind of communist am I? ☭\n\n"+ranks(three);
   }else if(r.type==="not"){
     $("lead").textContent="Your result";$("name").textContent="Probably not a communist";
@@ -244,13 +246,13 @@ function finish(){
     summary="☭ What kind of communist am I? ☭\n\nProbably not one, but my closest matches are:\n\n"+ranks(three);
   }else{
     $("lead").textContent="Your result";$("name").textContent="Undecided";
-    $("tag").textContent="You skipped or stayed neutral on most statements, so there isn't enough to match you.";
+    $("tag").textContent="You skipped or stayed neutral on most statements, so there isn’t enough to match you.";
     $("about").innerHTML="<p>Read through the eleven traditions below, then retake the quiz and take a side where you can.</p>";
     summary="☭ What kind of communist am I? ☭\n\nUndecided, apparently.";
   }
   summary+="\n\nTake the quiz: "+PAGE;
   $("bars").innerHTML=r.ranked.map(x=>`<div class="bar"><span>${KINDS[x.i].name}</span><div class="track"><i style="width:${x.pct}%"></i></div><b>${x.pct}%</b></div>`).join("");
-  show("result");$("name").focus({preventScroll:true});
+  $("share").value=summary;show("result");fit();$("name").focus({preventScroll:true});
 }
 LABELS.forEach((l,i)=>{const b=document.createElement("button");b.textContent=l;b.onclick=()=>answer(i-2);$("answers").append(b)});
 $("guide").innerHTML=KINDS.map(k=>`<details><summary>${k.name}</summary>${facts(k)}</details>`).join("");
@@ -259,11 +261,11 @@ $("skip").onclick=()=>answer(null);
 $("back").onclick=()=>{at--;ask()};
 if(navigator.share){$("post").hidden=false;$("post").onclick=()=>navigator.share({text:summary}).catch(e=>{if(e.name!=="AbortError")$("copy").click()})}
 $("copy").onclick=async()=>{
-  // Always show the text, so it can be copied by hand where the browser blocks clipboard access.
-  const box=$("share");box.value=summary;box.hidden=false;box.focus();box.select();
+  const box=$("share");box.focus({preventScroll:true});box.select();
   let ok=false;try{ok=document.execCommand("copy")}catch{}
-  if(!ok){$("copied").textContent="Select the text below to copy it.";try{await navigator.clipboard.writeText(summary);ok=true}catch{}}
-  if(ok)$("copied").textContent="Copied. Here's the text:";
+  // Leave the text selected so it can be copied by hand where the browser blocks clipboard access.
+  if(!ok){$("copied").textContent="Press and hold the selected text to copy it.";try{await navigator.clipboard.writeText(summary);ok=true}catch{}}
+  if(ok){$("copied").textContent="Copied";getSelection().removeAllRanges();box.setSelectionRange(0,0);box.blur()}
 };
 }
 </script>
