@@ -204,7 +204,7 @@ if(typeof document!=="undefined"){
 const $=id=>document.getElementById(id), ALL=[...GATES,...STATEMENTS.map(s=>s[0])];
 const PAGE="https://nathaniel-a-miller.github.io/kind-of-communist/";
 let answers,at,summary="";
-const ranks=l=>l.map(x=>`☭ ${KINDS[x.i].name}: ${x.pct}%`).join("\n");
+const ranks=l=>l.map(x=>`• ${KINDS[x.i].name}: ${x.pct}%`).join("\n");
 const runners=(l,first)=>l.map((x,n)=>`<div class="runner"><h4><span>${n+first}. ${KINDS[x.i].name}</span><span>${x.pct}%</span></h4><p><strong>${KINDS[x.i].tag}</strong></p><p>${KINDS[x.i].idea}</p></div>`).join("");
 const show=id=>{["intro","quiz","result"].forEach(x=>$(x).hidden=x!==id);scrollTo(0,0)};
 const facts=k=>`<dl><dt>The idea</dt><dd>${k.idea}</dd><dt>Associated with</dt><dd>${k.who}</dd><dt>What critics say</dt><dd>${k.critics}</dd><dt>Start reading</dt><dd>${k.read}</dd></dl>`;
