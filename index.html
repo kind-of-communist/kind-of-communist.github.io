@@ -42,7 +42,7 @@ section.part{padding:2.5rem 0 0}
 section.part h3{font-size:1.5rem;margin-bottom:1rem}
 .bar{display:grid;grid-template-columns:11rem 1fr 3rem;gap:.75rem;align-items:center;margin:.55rem 0}
 .track{background:var(--soft);height:.8rem}.track i{display:block;height:100%;background:var(--mute)}
-.bar:first-child{font-weight:700}.bar:first-child i{background:var(--red)}
+.bar:nth-child(-n+3){font-weight:700}.bar:nth-child(-n+3) i{background:var(--red)}
 .bar b{font-weight:inherit;text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:36rem){.bar{grid-template-columns:1fr 3rem}.track{grid-column:1/-1;grid-row:2}}
 dl{margin:0}dt{font-weight:700;margin-top:1rem}dt:first-child{margin-top:0}dd{margin:.2rem 0 0}
@@ -52,6 +52,9 @@ summary{cursor:pointer;font-weight:700;padding:.85rem 0}
 details dl{padding-bottom:1.25rem}
 .acts{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;padding-top:2rem}
 .acts .main{background:var(--red);color:#fff}.acts .main:hover{background:var(--deep)}
+#share{width:100%;font:inherit;padding:.75rem;border:1px solid var(--mute);border-radius:4px;margin-top:.5rem;resize:vertical}
+#copied:not(:empty){margin-top:1rem}
+.runner{border-top:1px solid #ddd2d5;padding:1.25rem 0}.runner h4{font-size:1.25rem;margin:0;display:flex;justify-content:space-between;gap:1rem}.runner p{margin:.35rem 0 0}
 footer{padding:2.5rem 0 3.5rem}
 </style>
 </head>
@@ -76,11 +79,14 @@ footer{padding:2.5rem 0 3.5rem}
   <div class="head"><div class="wrap"><p id="lead"></p><h2 id="name" tabindex="-1"></h2><p id="tag"></p></div></div>
   <div class="wrap">
     <section class="part" id="about"></section>
+    <section class="part" id="runners"></section>
     <section class="part" id="matches"><h3>How close you are to each</h3><div id="bars"></div>
       <p class="note">100% means you answered every statement the way that tradition typically would.</p></section>
     <section class="part" id="friction"></section>
     <section class="part"><h3>The ten traditions</h3><div id="guide"></div></section>
-    <div class="acts"><button class="main" id="copy">Copy my result</button><button class="text" id="again">Retake the quiz</button><span id="copied" role="status"></span></div>
+    <div class="acts"><button class="main" id="copy">Copy my result</button><button class="text" id="again">Retake the quiz</button></div>
+    <div id="copied" role="status"></div>
+    <textarea id="share" rows="4" readonly aria-label="Your result as text" hidden></textarea>
     <footer class="note">Each tradition is scored on a simplified version of its usual positions. Real members argue about all of them, so treat this as a starting point for reading.</footer>
   </div>
 </div>
@@ -200,16 +206,17 @@ function ask(){
 function answer(v){answers[at]=v;if(++at<ALL.length)ask();else finish()}
 function begin(){answers=Array(ALL.length).fill(null);at=0;show("quiz");ask()}
 function finish(){
-  const r=score(answers),top=KINDS[r.ranked[0].i],next=KINDS[r.ranked[1].i];
-  $("matches").hidden=r.type==="unsure";$("friction").innerHTML="";$("copied").textContent="";
+  const r=score(answers),top=KINDS[r.ranked[0].i],three=r.ranked.slice(0,3);
+  $("matches").hidden=r.type==="unsure";$("friction").innerHTML=$("runners").innerHTML="";$("copied").textContent="";$("share").hidden=true;
   if(r.type==="match"){
     $("lead").textContent="You're closest to being a";$("name").textContent=top.name;$("tag").textContent=top.tag;
     if(/^[AE]/.test(top.name))$("lead").textContent+="n";
     $("about").innerHTML=facts(top);
+    $("runners").innerHTML="<h3>Your next closest</h3>"+three.slice(1).map((x,n)=>`<div class="runner"><h4><span>${n+2}. ${KINDS[x.i].name}</span><span>${x.pct}%</span></h4><p><strong>${KINDS[x.i].tag}</strong></p><p>${KINDS[x.i].idea}</p></div>`).join("");
     const clash=STATEMENTS.map(([t,s],q)=>({t,a:answers[q+2],s:s[r.ranked[0].i]})).filter(x=>x.a!==null&&Math.abs(x.a-x.s)>=2&&x.a*x.s<=0)
       .sort((x,y)=>Math.abs(y.a-y.s)-Math.abs(x.a-x.s)).slice(0,3);
     if(clash.length)$("friction").innerHTML=`<h3>Where you'd start an argument</h3><dl>${clash.map(c=>`<dt>${c.t}</dt><dd>You: ${LABELS[c.a+2].toLowerCase()}. Typical ${top.name}: ${LABELS[c.s+2].toLowerCase()}.</dd>`).join("")}</dl>`;
-    summary=`I'm closest to being ${/^[AE]/.test(top.name)?"an":"a"} ${top.name} (${r.ranked[0].pct}%), then ${next.name} (${r.ranked[1].pct}%).`;
+    summary="What kind of communist am I?\n"+three.map((x,n)=>`${n+1}. ${KINDS[x.i].name} (${x.pct}%)`).join("\n");
   }else if(r.type==="not"){
     $("lead").textContent="Your result";$("name").textContent="Probably not a communist";
     $("tag").textContent="You lean against common ownership or a classless society, the two things all ten traditions share.";
@@ -229,7 +236,13 @@ $("guide").innerHTML=KINDS.map(k=>`<details><summary>${k.name}</summary>${facts(
 $("start").onclick=$("again").onclick=begin;
 $("skip").onclick=()=>answer(null);
 $("back").onclick=()=>{at--;ask()};
-$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(summary);$("copied").textContent="Copied"}catch{$("copied").textContent=summary}};
+$("copy").onclick=async()=>{
+  // Always show the text, so it can be copied by hand where the browser blocks clipboard access.
+  const box=$("share");box.value=summary;box.hidden=false;box.focus();box.select();
+  let ok=false;try{ok=document.execCommand("copy")}catch{}
+  if(!ok){$("copied").textContent="Select the text below to copy it.";try{await navigator.clipboard.writeText(summary);ok=true}catch{}}
+  if(ok)$("copied").textContent="Copied. Here's the text:";
+};
 }
 </script>
 </body>
