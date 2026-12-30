@@ -204,7 +204,7 @@ if(typeof document!=="undefined"){
 const $=id=>document.getElementById(id), ALL=[...GATES,...STATEMENTS.map(s=>s[0])];
 const PAGE="https://nathaniel-a-miller.github.io/kind-of-communist/";
 let answers,at,summary="";
-const ranks=l=>l.map((x,n)=>`${n+1}. ${KINDS[x.i].name}: ${x.pct}%`).join("\n");
+const ranks=l=>l.map(x=>`☭ ${KINDS[x.i].name}: ${x.pct}%`).join("\n");
 const runners=(l,first)=>l.map((x,n)=>`<div class="runner"><h4><span>${n+first}. ${KINDS[x.i].name}</span><span>${x.pct}%</span></h4><p><strong>${KINDS[x.i].tag}</strong></p><p>${KINDS[x.i].idea}</p></div>`).join("");
 const show=id=>{["intro","quiz","result"].forEach(x=>$(x).hidden=x!==id);scrollTo(0,0)};
 const facts=k=>`<dl><dt>The idea</dt><dd>${k.idea}</dd><dt>Associated with</dt><dd>${k.who}</dd><dt>What critics say</dt><dd>${k.critics}</dd><dt>Start reading</dt><dd>${k.read}</dd></dl>`;
@@ -228,18 +228,18 @@ function finish(){
     const clash=STATEMENTS.map(([t,s],q)=>({t,a:answers[q+2],s:s[r.ranked[0].i]})).filter(x=>x.a!==null&&Math.abs(x.a-x.s)>=2&&x.a*x.s<=0)
       .sort((x,y)=>Math.abs(y.a-y.s)-Math.abs(x.a-x.s)).slice(0,3);
     if(clash.length)$("friction").innerHTML=`<h3>Where you'd start an argument</h3><dl>${clash.map(c=>`<dt>${c.t}</dt><dd>You: ${LABELS[c.a+2].toLowerCase()}. Typical ${top.name}: ${LABELS[c.s+2].toLowerCase()}.</dd>`).join("")}</dl>`;
-    summary="What kind of communist am I?\n\n"+ranks(three);
+    summary="☭ What kind of communist am I? ☭\n\n"+ranks(three);
   }else if(r.type==="not"){
     $("lead").textContent="Your result";$("name").textContent="Probably not a communist";
     $("tag").textContent="You lean against common ownership or a classless society, the two things all ten traditions share.";
     $("about").innerHTML=`<p>On tactics and history alone, you came out nearest to the ${top.name} tradition. That says more about how you think change happens than about what you want.</p>`;
     $("runners").innerHTML="<h3>Your top three</h3>"+runners(three,1);
-    summary="What kind of communist am I? Probably not one, but my closest matches are:\n\n"+ranks(three);
+    summary="☭ What kind of communist am I? ☭\n\nProbably not one, but my closest matches are:\n\n"+ranks(three);
   }else{
     $("lead").textContent="Your result";$("name").textContent="Undecided";
     $("tag").textContent="You skipped or stayed neutral on most statements, so there isn't enough to match you.";
     $("about").innerHTML="<p>Read through the ten traditions below, then retake the quiz and take a side where you can.</p>";
-    summary="What kind of communist am I? Undecided, apparently.";
+    summary="☭ What kind of communist am I? ☭\n\nUndecided, apparently.";
   }
   summary+="\n\nTake the quiz: "+PAGE;
   $("bars").innerHTML=r.ranked.map(x=>`<div class="bar"><span>${KINDS[x.i].name}</span><div class="track"><i style="width:${x.pct}%"></i></div><b>${x.pct}%</b></div>`).join("");
