@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What kind of communist are you?</title>
 <meta name="description" content="22 statements, ten communist traditions. Find the one you're closest to.">
+<link rel="canonical" href="https://nathaniel-a-miller.github.io/kind-of-communist/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What kind of communist are you?">
+<meta property="og:description" content="22 statements, ten communist traditions. Find the one you're closest to.">
+<meta property="og:url" content="https://nathaniel-a-miller.github.io/kind-of-communist/">
+<meta property="og:image" content="https://nathaniel-a-miller.github.io/kind-of-communist/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--red:#c4122b;--deep:#8f0a1d;--ink:#1b1416;--paper:#fff;--soft:#f4eff0;--mute:#6a5c60}
 *{box-sizing:border-box}
@@ -84,9 +93,9 @@ footer{padding:2.5rem 0 3.5rem}
       <p class="note">100% means you answered every statement the way that tradition typically would.</p></section>
     <section class="part" id="friction"></section>
     <section class="part"><h3>The ten traditions</h3><div id="guide"></div></section>
-    <div class="acts"><button class="main" id="copy">Copy my result</button><button class="text" id="again">Retake the quiz</button></div>
+    <div class="acts"><button class="main" id="post" hidden>Share my result</button><button class="main" id="copy">Copy my result</button><button class="text" id="again">Retake the quiz</button></div>
     <div id="copied" role="status"></div>
-    <textarea id="share" rows="4" readonly aria-label="Your result as text" hidden></textarea>
+    <textarea id="share" rows="7" readonly aria-label="Your result as text" hidden></textarea>
     <footer class="note">Each tradition is scored on a simplified version of its usual positions. Real members argue about all of them, so treat this as a starting point for reading.</footer>
   </div>
 </div>
@@ -193,7 +202,10 @@ function score(answers){
 
 if(typeof document!=="undefined"){
 const $=id=>document.getElementById(id), ALL=[...GATES,...STATEMENTS.map(s=>s[0])];
+const PAGE="https://nathaniel-a-miller.github.io/kind-of-communist/";
 let answers,at,summary="";
+const ranks=l=>l.map((x,n)=>`${n+1}. ${KINDS[x.i].name}: ${x.pct}%`).join("\n");
+const runners=(l,first)=>l.map((x,n)=>`<div class="runner"><h4><span>${n+first}. ${KINDS[x.i].name}</span><span>${x.pct}%</span></h4><p><strong>${KINDS[x.i].tag}</strong></p><p>${KINDS[x.i].idea}</p></div>`).join("");
 const show=id=>{["intro","quiz","result"].forEach(x=>$(x).hidden=x!==id);scrollTo(0,0)};
 const facts=k=>`<dl><dt>The idea</dt><dd>${k.idea}</dd><dt>Associated with</dt><dd>${k.who}</dd><dt>What critics say</dt><dd>${k.critics}</dd><dt>Start reading</dt><dd>${k.read}</dd></dl>`;
 function ask(){
@@ -212,22 +224,24 @@ function finish(){
     $("lead").textContent="You're closest to being a";$("name").textContent=top.name;$("tag").textContent=top.tag;
     if(/^[AE]/.test(top.name))$("lead").textContent+="n";
     $("about").innerHTML=facts(top);
-    $("runners").innerHTML="<h3>Your next closest</h3>"+three.slice(1).map((x,n)=>`<div class="runner"><h4><span>${n+2}. ${KINDS[x.i].name}</span><span>${x.pct}%</span></h4><p><strong>${KINDS[x.i].tag}</strong></p><p>${KINDS[x.i].idea}</p></div>`).join("");
+    $("runners").innerHTML="<h3>Your next closest</h3>"+runners(three.slice(1),2);
     const clash=STATEMENTS.map(([t,s],q)=>({t,a:answers[q+2],s:s[r.ranked[0].i]})).filter(x=>x.a!==null&&Math.abs(x.a-x.s)>=2&&x.a*x.s<=0)
       .sort((x,y)=>Math.abs(y.a-y.s)-Math.abs(x.a-x.s)).slice(0,3);
     if(clash.length)$("friction").innerHTML=`<h3>Where you'd start an argument</h3><dl>${clash.map(c=>`<dt>${c.t}</dt><dd>You: ${LABELS[c.a+2].toLowerCase()}. Typical ${top.name}: ${LABELS[c.s+2].toLowerCase()}.</dd>`).join("")}</dl>`;
-    summary="What kind of communist am I?\n"+three.map((x,n)=>`${n+1}. ${KINDS[x.i].name} (${x.pct}%)`).join("\n");
+    summary="What kind of communist am I?\n\n"+ranks(three);
   }else if(r.type==="not"){
     $("lead").textContent="Your result";$("name").textContent="Probably not a communist";
     $("tag").textContent="You lean against common ownership or a classless society, the two things all ten traditions share.";
     $("about").innerHTML=`<p>On tactics and history alone, you came out nearest to the ${top.name} tradition. That says more about how you think change happens than about what you want.</p>`;
-    summary="Apparently I'm probably not a communist.";
+    $("runners").innerHTML="<h3>Your top three</h3>"+runners(three,1);
+    summary="What kind of communist am I? Probably not one, but my closest matches are:\n\n"+ranks(three);
   }else{
     $("lead").textContent="Your result";$("name").textContent="Undecided";
     $("tag").textContent="You skipped or stayed neutral on most statements, so there isn't enough to match you.";
     $("about").innerHTML="<p>Read through the ten traditions below, then retake the quiz and take a side where you can.</p>";
-    summary="Apparently I'm an undecided communist.";
+    summary="What kind of communist am I? Undecided, apparently.";
   }
+  summary+="\n\nTake the quiz: "+PAGE;
   $("bars").innerHTML=r.ranked.map(x=>`<div class="bar"><span>${KINDS[x.i].name}</span><div class="track"><i style="width:${x.pct}%"></i></div><b>${x.pct}%</b></div>`).join("");
   show("result");$("name").focus({preventScroll:true});
 }
@@ -236,6 +250,7 @@ $("guide").innerHTML=KINDS.map(k=>`<details><summary>${k.name}</summary>${facts(
 $("start").onclick=$("again").onclick=begin;
 $("skip").onclick=()=>answer(null);
 $("back").onclick=()=>{at--;ask()};
+if(navigator.share){$("post").hidden=false;$("post").onclick=()=>navigator.share({text:summary}).catch(e=>{if(e.name!=="AbortError")$("copy").click()})}
 $("copy").onclick=async()=>{
   // Always show the text, so it can be copied by hand where the browser blocks clipboard access.
   const box=$("share");box.value=summary;box.hidden=false;box.focus();box.select();
