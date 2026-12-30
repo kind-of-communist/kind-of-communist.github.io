@@ -94,7 +94,6 @@ footer{padding:2.5rem 0 3.5rem}
     <section class="part" id="runners"></section>
     <section class="part" id="matches"><h3>How close you are to each</h3><div id="bars"></div>
       <p class="note">100% means you answered every statement the way that tradition typically would.</p></section>
-    <section class="part" id="friction"></section>
     <section class="part"><h3>The eleven traditions</h3><div id="guide"></div></section>
     <div class="acts"><button class="text" id="again">Retake the quiz</button></div>
     <footer class="note">Each tradition is scored on a simplified version of its usual positions. Real members argue about all of them, so treat this as a starting point for reading.</footer>
@@ -228,15 +227,12 @@ function begin(){answers=Array(ALL.length).fill(null);at=0;show("quiz");ask()}
 const fit=()=>{const b=$("share");b.style.height="auto";b.style.height=b.scrollHeight+"px"};addEventListener("resize",fit);
 function finish(){
   const r=score(answers),top=KINDS[r.ranked[0].i],three=r.ranked.slice(0,3);
-  $("matches").hidden=r.type==="unsure";$("friction").innerHTML=$("runners").innerHTML="";$("copied").textContent="";
+  $("matches").hidden=r.type==="unsure";$("runners").innerHTML="";$("copied").textContent="";
   if(r.type==="match"){
     $("lead").textContent="You’re closest to being a";$("name").textContent=top.name;$("tag").textContent=top.tag;
     if(/^[AE]/.test(top.name))$("lead").textContent+="n";
     $("about").innerHTML=facts(top);
     $("runners").innerHTML="<h3>Your next closest</h3>"+runners(three.slice(1),2);
-    const clash=STATEMENTS.map(([t,s],q)=>({t,a:answers[q+2],s:s[r.ranked[0].i]})).filter(x=>x.a!==null&&Math.abs(x.a-x.s)>=2&&x.a*x.s<=0)
-      .sort((x,y)=>Math.abs(y.a-y.s)-Math.abs(x.a-x.s)).slice(0,3);
-    if(clash.length)$("friction").innerHTML=`<h3>Where you’d start an argument</h3><dl>${clash.map(c=>`<dt>${c.t}</dt><dd>You: ${LABELS[c.a+2].toLowerCase()}. Typical ${top.name}: ${LABELS[c.s+2].toLowerCase()}.</dd>`).join("")}</dl>`;
     summary="☭ What kind of communist am I? ☭\n\n"+ranks(three);
   }else if(r.type==="not"){
     $("lead").textContent="Your result";$("name").textContent="Probably not a communist";
