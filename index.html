@@ -211,6 +211,14 @@ const $=id=>document.getElementById(id), ALL=[...GATES,...STATEMENTS.map(s=>s[0]
 // Share the address the quiz is hosted at; the last three parts drop Cloudflare’s per-deployment prefix.
 const PAGE=/\.(pages\.dev|github\.io)$/.test(location.hostname)?`https://${location.hostname.split(".").slice(-3).join(".")}/`:"https://kind-of-communist.github.io/";
 let answers,at,summary="";
+// Finishing moves the address to /result so visitor stats can count finishes. No answers or results are included.
+const TRACK=/\.pages\.dev$/.test(location.hostname);
+if(TRACK&&location.pathname!=="/")history.replaceState(null,"","/");
+addEventListener("popstate",()=>{
+  if(!TRACK||!answers)return;
+  if(location.pathname==="/result")finish();
+  else if(!$("result").hidden){at=ALL.length-1;show("quiz");ask()}
+});
 const ranks=l=>l.map(x=>`• ${KINDS[x.i].name}: ${x.pct}%`).join("\n");
 const runners=(l,first)=>l.map((x,n)=>`<div class="runner"><h4><span>${n+first}. ${KINDS[x.i].name}</span><span>${x.pct}%</span></h4><p><strong>${KINDS[x.i].tag}</strong></p><p>${KINDS[x.i].idea}</p></div>`).join("");
 const show=id=>{["intro","quiz","result"].forEach(x=>$(x).hidden=x!==id);scrollTo(0,0)};
@@ -222,8 +230,8 @@ function ask(){
   [...$("answers").children].forEach((b,i)=>b.setAttribute("aria-pressed",answers[at]===i-2));
   $("statement").focus({preventScroll:true});
 }
-function answer(v){answers[at]=v;if(++at<ALL.length)ask();else finish()}
-function begin(){answers=Array(ALL.length).fill(null);at=0;show("quiz");ask()}
+function answer(v){answers[at]=v;if(++at<ALL.length)ask();else{if(TRACK)history.pushState(null,"","/result");finish()}}
+function begin(){if(TRACK&&location.pathname!=="/")history.replaceState(null,"","/");answers=Array(ALL.length).fill(null);at=0;show("quiz");ask()}
 const fit=()=>{const b=$("share");b.style.height="auto";b.style.height=b.scrollHeight+"px"};addEventListener("resize",fit);
 function finish(){
   const r=score(answers),top=KINDS[r.ranked[0].i],three=r.ranked.slice(0,3);
