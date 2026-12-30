@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What kind of communist are you?</title>
+<meta name="description" content="22 statements, ten communist traditions. Find the one you're closest to.">
+<style>
+:root{--red:#c4122b;--deep:#8f0a1d;--ink:#1b1416;--paper:#fff;--soft:#f4eff0;--mute:#6a5c60}
+*{box-sizing:border-box}
+body{margin:0;font:1.0625rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper)}
+[hidden]{display:none!important}
+.wrap{max-width:44rem;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1:focus,h2:focus{outline:none}
+button{font:inherit;cursor:pointer;border-radius:4px}
+button:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.poster{background:var(--red);color:#fff;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:2.5rem 0}
+.poster .wrap{width:100%}
+#intro h1{font-size:clamp(2.75rem,11vw,5.5rem);font-weight:900}
+#intro p{max-width:34rem;font-size:1.2rem;margin:1.5rem 0}
+.main{background:#fff;color:var(--deep);border:0;font-weight:700;padding:.85rem 1.5rem}
+.main:hover{background:#ffe3e7}
+.text{background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:.2em;padding:.75rem 0;min-height:44px}
+.text:disabled{visibility:hidden}
+progress{appearance:none;width:100%;height:6px;border:0;background:var(--deep);display:block}
+progress::-webkit-progress-bar{background:var(--deep)}
+progress::-webkit-progress-value{background:#fff}
+progress::-moz-progress-bar{background:#fff}
+#count{margin:.75rem 0 0;font-variant-numeric:tabular-nums}
+#statement{font-size:clamp(1.6rem,5.5vw,2.6rem);font-weight:800;min-height:5.6em;display:flex;align-items:center;padding:1rem 0}
+#answers{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem}
+#answers button{background:transparent;color:#fff;border:2px solid #fff;padding:.8rem .4rem;min-height:4rem;line-height:1.2;font-weight:600}
+#answers button[aria-pressed=true]{background:#fff;color:var(--deep)}
+@media(hover:hover){#answers button:not([aria-pressed=true]):hover{background:var(--deep)}}
+.nav{display:flex;justify-content:space-between;margin-top:1rem}
+@media(max-width:36rem){#answers{grid-template-columns:1fr}#answers button{min-height:3rem;padding:.6rem}}
+.head{background:var(--red);color:#fff;padding:3.5rem 0 3rem}
+.head h2{font-size:clamp(2.2rem,9vw,4.25rem);font-weight:900;margin:.4rem 0 1rem;overflow-wrap:break-word}
+.head p{margin:0;font-size:1.15rem;max-width:36rem}
+section.part{padding:2.5rem 0 0}
+section.part h3{font-size:1.5rem;margin-bottom:1rem}
+.bar{display:grid;grid-template-columns:11rem 1fr 3rem;gap:.75rem;align-items:center;margin:.55rem 0}
+.track{background:var(--soft);height:.8rem}.track i{display:block;height:100%;background:var(--mute)}
+.bar:first-child{font-weight:700}.bar:first-child i{background:var(--red)}
+.bar b{font-weight:inherit;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:36rem){.bar{grid-template-columns:1fr 3rem}.track{grid-column:1/-1;grid-row:2}}
+dl{margin:0}dt{font-weight:700;margin-top:1rem}dt:first-child{margin-top:0}dd{margin:.2rem 0 0}
+.note{color:var(--mute)}
+details{border-top:1px solid #ddd2d5}details:last-child{border-bottom:1px solid #ddd2d5}
+summary{cursor:pointer;font-weight:700;padding:.85rem 0}
+details dl{padding-bottom:1.25rem}
+.acts{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;padding-top:2rem}
+.acts .main{background:var(--red);color:#fff}.acts .main:hover{background:var(--deep)}
+footer{padding:2.5rem 0 3.5rem}
+</style>
+</head>
+<body>
+<main>
+<div id="intro" class="poster"><div class="wrap">
+  <h1>What kind of communist are you?</h1>
+  <p>Communists have spent more than a century disagreeing with each other. React to 22 statements and see which of ten traditions you'd have sided with, or whether you're a communist at all.</p>
+  <button class="main" id="start">Start the quiz</button>
+  <p style="font-size:1rem">Takes about four minutes. Your answers stay in this browser tab.</p>
+</div></div>
+
+<div id="quiz" class="poster" hidden><div class="wrap">
+  <progress id="prog" aria-label="Quiz progress"></progress>
+  <p id="count"></p>
+  <h2 id="statement" tabindex="-1"></h2>
+  <div id="answers" role="group" aria-labelledby="statement"></div>
+  <div class="nav"><button class="text" id="back">Back</button><button class="text" id="skip">Skip this one</button></div>
+</div></div>
+
+<div id="result" hidden>
+  <div class="head"><div class="wrap"><p id="lead"></p><h2 id="name" tabindex="-1"></h2><p id="tag"></p></div></div>
+  <div class="wrap">
+    <section class="part" id="about"></section>
+    <section class="part" id="matches"><h3>How close you are to each</h3><div id="bars"></div>
+      <p class="note">100% means you answered every statement the way that tradition typically would.</p></section>
+    <section class="part" id="friction"></section>
+    <section class="part"><h3>The ten traditions</h3><div id="guide"></div></section>
+    <div class="acts"><button class="main" id="copy">Copy my result</button><button class="text" id="again">Retake the quiz</button><span id="copied" role="status"></span></div>
+    <footer class="note">Each tradition is scored on a simplified version of its usual positions. Real members argue about all of them, so treat this as a starting point for reading.</footer>
+  </div>
+</div>
+</main>
+<script>
+const LABELS=["Strongly disagree","Disagree","Neutral","Agree","Strongly agree"];
+
+// Order of the stance numbers in STATEMENTS below follows this list.
+const KINDS=[
+{name:"Marxist-Leninist",tag:"Build the party, take the state, build socialism.",
+ idea:"A disciplined vanguard party leads the working class to power, then uses a workers' state and central planning to build socialism, in one country if need be.",
+ who:"Joseph Stalin, who codified it; Ho Chi Minh; Fidel Castro",
+ critics:"One-party rule crushed dissent, and under Stalin it brought mass terror, forced labour and famine.",
+ read:"Lenin, The State and Revolution (1917)"},
+{name:"Trotskyist",tag:"The revolution is international, and it was betrayed.",
+ idea:"Socialism can't survive isolated in one country, so revolution has to spread. The Soviet Union was a workers' state captured by a bureaucracy.",
+ who:"Leon Trotsky, James P. Cannon, Ernest Mandel",
+ critics:"Trotsky helped build the repressive state he later condemned, and the movement is known for its endless splits.",
+ read:"Trotsky, The Revolution Betrayed (1937)"},
+{name:"Maoist",tag:"Serve the people, and keep the struggle going.",
+ idea:"Peasants can be the main force of revolution. Class struggle goes on under socialism, even inside the party, so the masses must be mobilised against new elites.",
+ who:"Mao Zedong, José María Sison, Charu Majumdar",
+ critics:"The Great Leap Forward led to a famine that killed tens of millions, and the Cultural Revolution to mass persecution.",
+ read:"Mao, On Contradiction (1937)"},
+{name:"Luxemburgist",tag:"Freedom is for the one who thinks differently.",
+ idea:"Revolution grows out of mass strikes and workers' own experience. A party should help that along without commanding it, and socialism needs open democracy.",
+ who:"Rosa Luxemburg, Karl Liebknecht, Paul Frölich",
+ critics:"Leninists say it trusts spontaneity too much and point to the crushed Berlin uprising of January 1919.",
+ read:"Luxemburg, The Mass Strike (1906)"},
+{name:"Council communist",tag:"All power to the councils, none to the party.",
+ idea:"Workers must free themselves through councils they run directly. Parties, parliaments and official unions end up ruling over them, and the Soviet Union was state capitalism.",
+ who:"Anton Pannekoek, Otto Rühle, Paul Mattick",
+ critics:"Councils have tended to be short-lived, and critics say refusing parties and unions leaves workers without lasting organisation.",
+ read:"Pannekoek, Workers' Councils (1940s)"},
+{name:"Bordigist",tag:"The programme is correct. The vote is irrelevant.",
+ idea:"Communism means abolishing money, wages and the market, and the party exists to guard that programme. Majorities, elections and broad fronts only dilute it.",
+ who:"Amadeo Bordiga, Bruno Maffi",
+ critics:"A party that claims to hold the correct programme answers to nobody, and its purity has kept it tiny.",
+ read:"Bordiga, The Democratic Principle (1922)"},
+{name:"Anarcho-communist",tag:"No bosses, no state, no waiting.",
+ idea:"Abolish capitalism and the state together. Free communes federate from below and share goods according to need, with no transitional government.",
+ who:"Peter Kropotkin, Errico Malatesta, Emma Goldman",
+ critics:"Marxists argue that a revolution without a state can't defend itself or coordinate a large economy.",
+ read:"Kropotkin, The Conquest of Bread (1892)"},
+{name:"Eurocommunist",tag:"Win the majority, keep the ballot box.",
+ idea:"Reach socialism through elections, broad alliances and civil liberties, independent of Moscow. Democracy is part of the goal as well as the route.",
+ who:"Enrico Berlinguer, Santiago Carrillo",
+ critics:"Other communists say it drifted into ordinary social democracy and gave up on ending capitalism.",
+ read:"Carrillo, Eurocommunism and the State (1977)"},
+{name:"Autonomist",tag:"Refuse the work, and the system stops.",
+ idea:"Workers' own resistance drives history, outside parties and unions. The struggle includes housework, study and unemployment, and refusing work is part of it.",
+ who:"Mario Tronti, Antonio Negri, Silvia Federici",
+ critics:"Critics say it sees revolution in every act of refusal and has no clear plan for taking or replacing power.",
+ read:"Tronti, Workers and Capital (1966)"},
+{name:"Degrowth communist",tag:"Shared abundance, smaller economy.",
+ idea:"Endless growth is wrecking the planet, under any system. Put essentials into democratic common ownership, and have rich countries produce and consume less.",
+ who:"Kohei Saito; it draws on Karl Marx's late notebooks",
+ critics:"Other Marxists dispute that reading of Marx and say workers won't rally behind having less.",
+ read:"Saito, Slow Down (English edition, 2024)"}
+];
+
+// First two decide whether you're a communist at all; they don't affect the ranking.
+const GATES=["Factories, land and other major productive property should be owned in common, not privately.",
+"The long-term goal should be a society without classes."];
+
+// [statement, stances from -2 (strongly disagree) to 2 (strongly agree)]
+//                          ML Tr Ma Lu Co Bo An Eu Au De
+const STATEMENTS=[
+["A revolution needs a disciplined, centralised party to lead it.",[2,2,2,-1,-2,2,-2,-1,-2,-1]],
+["Communists should run in elections, even if only to spread their ideas.",[2,2,-1,2,-2,-2,-2,2,-2,1]],
+["More technology and more production, properly planned, are the way to a good life for everyone.",[2,2,1,1,0,-1,0,1,0,-2]],
+["Mass strikes teach workers more than any party leadership can.",[-2,-1,-1,2,2,-2,1,-1,2,0]],
+["Socialism can be built in one country, without waiting for revolution elsewhere.",[2,-2,2,-2,-2,-2,-1,1,-1,0]],
+["Under socialism, opponents must keep free speech, a free press and the right to organise.",[-2,0,-2,2,0,-2,1,2,0,2]],
+["Peasants and the rural poor can be the main force of a revolution.",[0,-1,2,-1,-2,-1,1,-1,0,1]],
+["Refusing to work is a form of class struggle.",[-2,-1,-2,0,0,0,1,-1,2,1]],
+["After a revolution, workers will need a state of their own for some time.",[2,2,2,1,-1,2,-2,1,-2,0]],
+["Capitalism can be replaced mainly by winning elections.",[-1,-2,-2,-1,-2,-2,-2,2,-2,0]],
+["The Soviet Union under Stalin was genuinely socialist.",[2,-2,1,-2,-2,-2,-2,-2,-2,-2]],
+["People in rich countries need to consume less overall, even in a fair society.",[-1,-1,0,0,0,1,1,0,0,2]],
+["Workers' councils should hold all the power, with no party or union above them.",[-2,-1,-2,1,2,-2,1,-2,1,0]],
+["It's worth forming broad alliances with progressives who aren't communists.",[1,-1,1,-1,-2,-2,-1,2,-1,2]],
+["A revolution is right because its programme is right, whether or not most people vote for it.",[1,0,0,-2,-2,2,-2,-2,-1,-2]],
+["Unpaid housework, study and unemployment matter as much to class struggle as the factory does.",[-1,0,0,-1,-1,-2,1,0,2,1]],
+["The state should be abolished right away and replaced by free, federated communes.",[-2,-2,-2,-2,0,-2,2,-2,1,-1]],
+["A new elite can form inside a ruling communist party, so the masses must keep rising up against it.",[-1,0,2,0,-1,-1,-1,-2,0,-1]],
+["The Soviet Union's planned economy was worth defending, even though a bureaucracy had stolen power.",[-1,2,0,0,-2,-2,-2,0,-2,-1]],
+["Compromising on principles to grow a movement does more harm than staying small.",[-1,1,0,0,1,2,0,-2,0,-1]]
+];
+
+// answers: one entry per gate then per statement; -2..2, or null if skipped
+function score(answers){
+  const gate=answers.slice(0,2).filter(a=>a!==null), rest=answers.slice(2);
+  const answered=rest.filter(a=>a!==null).length;
+  const ranked=KINDS.map((k,i)=>{
+    let off=0,max=0;
+    STATEMENTS.forEach(([,s],q)=>{const a=rest[q];if(a===null)return;off+=Math.abs(a-s[i]);max+=2+Math.abs(s[i])});
+    return {i,pct:max?Math.round(100*(1-off/max)):0,raw:max?1-off/max:0};
+  }).sort((a,b)=>b.raw-a.raw);
+  const opinions=rest.filter(a=>a).length;
+  const type=gate.reduce((a,b)=>a+b,0)<0?"not":opinions<6?"unsure":"match";
+  return {type,ranked,answered};
+}
+
+if(typeof document!=="undefined"){
+const $=id=>document.getElementById(id), ALL=[...GATES,...STATEMENTS.map(s=>s[0])];
+let answers,at,summary="";
+const show=id=>{["intro","quiz","result"].forEach(x=>$(x).hidden=x!==id);scrollTo(0,0)};
+const facts=k=>`<dl><dt>The idea</dt><dd>${k.idea}</dd><dt>Associated with</dt><dd>${k.who}</dd><dt>What critics say</dt><dd>${k.critics}</dd><dt>Start reading</dt><dd>${k.read}</dd></dl>`;
+function ask(){
+  $("prog").max=ALL.length;$("prog").value=at;
+  $("count").textContent=`${at+1} of ${ALL.length}`;
+  $("statement").textContent=ALL[at];$("back").disabled=at===0;
+  [...$("answers").children].forEach((b,i)=>b.setAttribute("aria-pressed",answers[at]===i-2));
+  $("statement").focus({preventScroll:true});
+}
+function answer(v){answers[at]=v;if(++at<ALL.length)ask();else finish()}
+function begin(){answers=Array(ALL.length).fill(null);at=0;show("quiz");ask()}
+function finish(){
+  const r=score(answers),top=KINDS[r.ranked[0].i],next=KINDS[r.ranked[1].i];
+  $("matches").hidden=r.type==="unsure";$("friction").innerHTML="";$("copied").textContent="";
+  if(r.type==="match"){
+    $("lead").textContent="You're closest to being a";$("name").textContent=top.name;$("tag").textContent=top.tag;
+    if(/^[AE]/.test(top.name))$("lead").textContent+="n";
+    $("about").innerHTML=facts(top);
+    const clash=STATEMENTS.map(([t,s],q)=>({t,a:answers[q+2],s:s[r.ranked[0].i]})).filter(x=>x.a!==null&&Math.abs(x.a-x.s)>=2&&x.a*x.s<=0)
+      .sort((x,y)=>Math.abs(y.a-y.s)-Math.abs(x.a-x.s)).slice(0,3);
+    if(clash.length)$("friction").innerHTML=`<h3>Where you'd start an argument</h3><dl>${clash.map(c=>`<dt>${c.t}</dt><dd>You: ${LABELS[c.a+2].toLowerCase()}. Typical ${top.name}: ${LABELS[c.s+2].toLowerCase()}.</dd>`).join("")}</dl>`;
+    summary=`I'm closest to being ${/^[AE]/.test(top.name)?"an":"a"} ${top.name} (${r.ranked[0].pct}%), then ${next.name} (${r.ranked[1].pct}%).`;
+  }else if(r.type==="not"){
+    $("lead").textContent="Your result";$("name").textContent="Probably not a communist";
+    $("tag").textContent="You lean against common ownership or a classless society, the two things all ten traditions share.";
+    $("about").innerHTML=`<p>On tactics and history alone, you came out nearest to the ${top.name} tradition. That says more about how you think change happens than about what you want.</p>`;
+    summary="Apparently I'm probably not a communist.";
+  }else{
+    $("lead").textContent="Your result";$("name").textContent="Undecided";
+    $("tag").textContent="You skipped or stayed neutral on most statements, so there isn't enough to match you.";
+    $("about").innerHTML="<p>Read through the ten traditions below, then retake the quiz and take a side where you can.</p>";
+    summary="Apparently I'm an undecided communist.";
+  }
+  $("bars").innerHTML=r.ranked.map(x=>`<div class="bar"><span>${KINDS[x.i].name}</span><div class="track"><i style="width:${x.pct}%"></i></div><b>${x.pct}%</b></div>`).join("");
+  show("result");$("name").focus({preventScroll:true});
+}
+LABELS.forEach((l,i)=>{const b=document.createElement("button");b.textContent=l;b.onclick=()=>answer(i-2);$("answers").append(b)});
+$("guide").innerHTML=KINDS.map(k=>`<details><summary>${k.name}</summary>${facts(k)}</details>`).join("");
+$("start").onclick=$("again").onclick=begin;
+$("skip").onclick=()=>answer(null);
+$("back").onclick=()=>{at--;ask()};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(summary);$("copied").textContent="Copied"}catch{$("copied").textContent=summary}};
+}
+</script>
+</body>
+</html>
