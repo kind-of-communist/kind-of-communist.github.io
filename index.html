@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What kind of communist are you?</title>
-<meta name="description" content="22 statements, ten communist traditions. Find the one you're closest to.">
+<meta name="description" content="23 statements, eleven communist traditions. Find the one you're closest to.">
 <link rel="canonical" href="https://nathaniel-a-miller.github.io/kind-of-communist/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="What kind of communist are you?">
-<meta property="og:description" content="22 statements, ten communist traditions. Find the one you're closest to.">
+<meta property="og:description" content="23 statements, eleven communist traditions. Find the one you're closest to.">
 <meta property="og:url" content="https://nathaniel-a-miller.github.io/kind-of-communist/">
 <meta property="og:image" content="https://nathaniel-a-miller.github.io/kind-of-communist/preview.png">
 <meta property="og:image:width" content="1200">
@@ -71,7 +71,7 @@ footer{padding:2.5rem 0 3.5rem}
 <main>
 <div id="intro" class="poster"><div class="wrap">
   <h1>What kind of communist are you?</h1>
-  <p>Communists have spent more than a century disagreeing with each other. React to 22 statements and see which of ten traditions you'd have sided with, or whether you're a communist at all.</p>
+  <p>Communists have spent more than a century disagreeing with each other. React to 23 statements and see which of eleven traditions you'd have sided with, or whether you're a communist at all.</p>
   <button class="main" id="start">Start the quiz</button>
   <p style="font-size:1rem">Takes about four minutes. Your answers stay in this browser tab.</p>
 </div></div>
@@ -92,7 +92,7 @@ footer{padding:2.5rem 0 3.5rem}
     <section class="part" id="matches"><h3>How close you are to each</h3><div id="bars"></div>
       <p class="note">100% means you answered every statement the way that tradition typically would.</p></section>
     <section class="part" id="friction"></section>
-    <section class="part"><h3>The ten traditions</h3><div id="guide"></div></section>
+    <section class="part"><h3>The eleven traditions</h3><div id="guide"></div></section>
     <div class="acts"><button class="main" id="post" hidden>Share my result</button><button class="main" id="copy">Copy my result</button><button class="text" id="again">Retake the quiz</button></div>
     <div id="copied" role="status"></div>
     <textarea id="share" rows="7" readonly aria-label="Your result as text" hidden></textarea>
@@ -154,7 +154,12 @@ const KINDS=[
  idea:"Endless growth is wrecking the planet, under any system. Put essentials into democratic common ownership, and have rich countries produce and consume less.",
  who:"Kohei Saito; it draws on Karl Marx's late notebooks",
  critics:"Other Marxists dispute that reading of Marx and say workers won't rally behind having less.",
- read:"Saito, Slow Down (English edition, 2024)"}
+ read:"Saito, Slow Down (English edition, 2024)"},
+{name:"Gramscian",tag:"Win the culture before you win the state.",
+ idea:"In the West, capitalism rules through consent as well as force. Communists have to build a broad alliance and win the battle of ideas in schools, media and everyday life, with a party to hold it together.",
+ who:"Antonio Gramsci, Palmiro Togliatti, Stuart Hall",
+ critics:"Critics say the battle of ideas can replace organising at work, and that his fragmentary prison notes can be used to justify almost any strategy.",
+ read:"Gramsci, Selections from the Prison Notebooks (English edition, 1971)"}
 ];
 
 // First two decide whether you're a communist at all; they don't affect the ranking.
@@ -162,28 +167,29 @@ const GATES=["Factories, land and other major productive property should be owne
 "The long-term goal should be a society without classes."];
 
 // [statement, stances from -2 (strongly disagree) to 2 (strongly agree)]
-//                          ML Tr Ma Lu Co Bo An Eu Au De
+//                          ML Tr Ma Lu Co Bo An Eu Au De Gr
 const STATEMENTS=[
-["A revolution needs a disciplined, centralised party to lead it.",[2,2,2,-1,-2,2,-2,-1,-2,-1]],
-["Communists should run in elections, even if only to spread their ideas.",[2,2,-1,2,-2,-2,-2,2,-2,1]],
-["More technology and more production, properly planned, are the way to a good life for everyone.",[2,2,1,1,0,-1,0,1,0,-2]],
-["Mass strikes teach workers more than any party leadership can.",[-2,-1,-1,2,2,-2,1,-1,2,0]],
-["Socialism can be built in one country, without waiting for revolution elsewhere.",[2,-2,2,-2,-2,-2,-1,1,-1,0]],
-["Under socialism, opponents must keep free speech, a free press and the right to organise.",[-2,0,-2,2,0,-2,1,2,0,2]],
-["Peasants and the rural poor can be the main force of a revolution.",[0,-1,2,-1,-2,-1,1,-1,0,1]],
-["Refusing to work is a form of class struggle.",[-2,-1,-2,0,0,0,1,-1,2,1]],
-["After a revolution, workers will need a state of their own for some time.",[2,2,2,1,-1,2,-2,1,-2,0]],
-["Capitalism can be replaced mainly by winning elections.",[-1,-2,-2,-1,-2,-2,-2,2,-2,0]],
-["The Soviet Union under Stalin was genuinely socialist.",[2,-2,1,-2,-2,-2,-2,-2,-2,-2]],
-["People in rich countries need to consume less overall, even in a fair society.",[-1,-1,0,0,0,1,1,0,0,2]],
-["Workers' councils should hold all the power, with no party or union above them.",[-2,-1,-2,1,2,-2,1,-2,1,0]],
-["It's worth forming broad alliances with progressives who aren't communists.",[1,-1,1,-1,-2,-2,-1,2,-1,2]],
-["A revolution is right because its programme is right, whether or not most people vote for it.",[1,0,0,-2,-2,2,-2,-2,-1,-2]],
-["Unpaid housework, study and unemployment matter as much to class struggle as the factory does.",[-1,0,0,-1,-1,-2,1,0,2,1]],
-["The state should be abolished right away and replaced by free, federated communes.",[-2,-2,-2,-2,0,-2,2,-2,1,-1]],
-["A new elite can form inside a ruling communist party, so the masses must keep rising up against it.",[-1,0,2,0,-1,-1,-1,-2,0,-1]],
-["The Soviet Union's planned economy was worth defending, even though a bureaucracy had stolen power.",[-1,2,0,0,-2,-2,-2,0,-2,-1]],
-["Compromising on principles to grow a movement does more harm than staying small.",[-1,1,0,0,1,2,0,-2,0,-1]]
+["A revolution needs a disciplined, centralised party to lead it.",[2,2,2,-1,-2,2,-2,-1,-2,-1,1]],
+["Communists should run in elections, even if only to spread their ideas.",[2,2,-1,2,-2,-2,-2,2,-2,1,2]],
+["More technology and more production, properly planned, are the way to a good life for everyone.",[2,2,1,1,0,-1,0,1,0,-2,1]],
+["Mass strikes teach workers more than any party leadership can.",[-2,-1,-1,2,2,-2,1,-1,2,0,0]],
+["Socialism can be built in one country, without waiting for revolution elsewhere.",[2,-2,2,-2,-2,-2,-1,1,-1,0,1]],
+["Under socialism, opponents must keep free speech, a free press and the right to organise.",[-2,0,-2,2,0,-2,1,2,0,2,0]],
+["Peasants and the rural poor can be the main force of a revolution.",[0,-1,2,-1,-2,-1,1,-1,0,1,0]],
+["Refusing to work is a form of class struggle.",[-2,-1,-2,0,0,0,1,-1,2,1,-1]],
+["After a revolution, workers will need a state of their own for some time.",[2,2,2,1,-1,2,-2,1,-2,0,2]],
+["Capitalism can be replaced mainly by winning elections.",[-1,-2,-2,-1,-2,-2,-2,2,-2,0,-1]],
+["The Soviet Union under Stalin was genuinely socialist.",[2,-2,1,-2,-2,-2,-2,-2,-2,-2,0]],
+["People in rich countries need to consume less overall, even in a fair society.",[-1,-1,0,0,0,1,1,0,0,2,0]],
+["Workers' councils should hold all the power, with no party or union above them.",[-2,-1,-2,1,2,-2,1,-2,1,0,0]],
+["It's worth forming broad alliances with progressives who aren't communists.",[1,-1,1,-1,-2,-2,-1,2,-1,2,2]],
+["A revolution is right because its programme is right, whether or not most people vote for it.",[1,0,0,-2,-2,2,-2,-2,-1,-2,-2]],
+["Unpaid housework, study and unemployment matter as much to class struggle as the factory does.",[-1,0,0,-1,-1,-2,1,0,2,1,1]],
+["The state should be abolished right away and replaced by free, federated communes.",[-2,-2,-2,-2,0,-2,2,-2,1,-1,-2]],
+["A new elite can form inside a ruling communist party, so the masses must keep rising up against it.",[-1,0,2,0,-1,-1,-1,-2,0,-1,0]],
+["The Soviet Union's planned economy was worth defending, even though a bureaucracy had stolen power.",[-1,2,0,0,-2,-2,-2,0,-2,-1,0]],
+["Compromising on principles to grow a movement does more harm than staying small.",[-1,1,0,0,1,2,0,-2,0,-1,-1]],
+["Before taking power, communists must win the battle of ideas in schools, media and culture.",[0,-1,1,0,0,-2,0,1,-1,1,2]]
 ];
 
 // answers: one entry per gate then per statement; -2..2, or null if skipped
@@ -231,14 +237,14 @@ function finish(){
     summary="☭ What kind of communist am I? ☭\n\n"+ranks(three);
   }else if(r.type==="not"){
     $("lead").textContent="Your result";$("name").textContent="Probably not a communist";
-    $("tag").textContent="You lean against common ownership or a classless society, the two things all ten traditions share.";
+    $("tag").textContent="You lean against common ownership or a classless society, the two things all eleven traditions share.";
     $("about").innerHTML=`<p>On tactics and history alone, you came out nearest to the ${top.name} tradition. That says more about how you think change happens than about what you want.</p>`;
     $("runners").innerHTML="<h3>Your top three</h3>"+runners(three,1);
     summary="☭ What kind of communist am I? ☭\n\nProbably not one, but my closest matches are:\n\n"+ranks(three);
   }else{
     $("lead").textContent="Your result";$("name").textContent="Undecided";
     $("tag").textContent="You skipped or stayed neutral on most statements, so there isn't enough to match you.";
-    $("about").innerHTML="<p>Read through the ten traditions below, then retake the quiz and take a side where you can.</p>";
+    $("about").innerHTML="<p>Read through the eleven traditions below, then retake the quiz and take a side where you can.</p>";
     summary="☭ What kind of communist am I? ☭\n\nUndecided, apparently.";
   }
   summary+="\n\nTake the quiz: "+PAGE;
