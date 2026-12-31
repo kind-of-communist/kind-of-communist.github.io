@@ -165,12 +165,12 @@ const KINDS=[
 const GATES=["Factories, land and other major productive property should be owned in common, not privately.",
 "The long-term goal should be a society without classes."];
 
-// [statement, stances from -2 (strongly disagree) to 2 (strongly agree)]
+// [statement, stances from -2 (strongly disagree) to 2 (strongly agree), weight if not 1]
 //                          ML Tr Ma Lu Co Bo An Eu Au De Gr
 const STATEMENTS=[
 ["A revolution needs a disciplined, centralised party to lead it.",[2,2,2,-1,-2,2,-2,-1,-2,-1,1]],
 ["Communists should run in elections, even if only to spread their ideas.",[2,2,-1,2,-2,-2,-2,2,-2,1,2]],
-["More technology and more production, properly planned, are the way to a good life for everyone.",[2,2,1,1,0,-1,0,1,0,-2,1]],
+["More technology and more production, properly planned, are the way to a good life for everyone.",[2,2,1,1,0,-1,0,1,0,-2,1],2],
 ["Mass strikes teach workers more than any party leadership can.",[-2,-1,-1,2,2,-2,1,-1,2,0,0]],
 ["Socialism can be built in one country, without waiting for revolution elsewhere.",[2,-2,2,-2,-2,-2,-1,1,-1,0,1]],
 ["Under socialism, opponents must keep free speech, a free press and the right to organise.",[-2,0,-2,2,0,-2,1,2,0,2,0]],
@@ -179,7 +179,7 @@ const STATEMENTS=[
 ["After a revolution, workers will need a state of their own for some time.",[2,2,2,1,-1,2,-2,1,-2,0,2]],
 ["Capitalism can be replaced mainly by winning elections.",[-1,-2,-2,-1,-2,-2,-2,2,-2,0,-1]],
 ["The Soviet Union under Stalin was genuinely socialist.",[2,-2,1,-2,-2,-2,-2,-2,-2,-2,0]],
-["People in rich countries need to consume less overall, even in a fair society.",[-1,-1,0,0,0,1,1,0,0,2,0]],
+["People in rich countries need to consume less overall, even if that means workers there give some things up.",[-2,-2,-1,-1,-1,0,0,-1,0,2,-1],2],
 ["Workers’ councils should hold all the power, with no party or union above them.",[-2,-1,-2,1,2,-2,1,-2,1,0,0]],
 ["It’s worth forming broad alliances with progressives who aren’t communists.",[1,-1,1,-1,-2,-2,-1,2,-1,2,2]],
 ["A revolution is right because its programme is right, whether or not most people vote for it.",[1,0,0,-2,-2,2,-2,-2,-1,-2,-2]],
@@ -198,7 +198,7 @@ function score(answers){
   const answered=rest.filter(a=>a!==null).length;
   const ranked=KINDS.map((k,i)=>{
     let off=0,max=0;
-    STATEMENTS.forEach(([,s],q)=>{const a=rest[q];if(a===null)return;off+=Math.abs(a-s[i]);max+=2+Math.abs(s[i])});
+    STATEMENTS.forEach(([,s,w=1],q)=>{const a=rest[q];if(a===null)return;off+=w*Math.abs(a-s[i]);max+=w*(2+Math.abs(s[i]))});
     return {i,pct:max?Math.round(100*(1-off/max)):0,raw:max?1-off/max:0};
   }).sort((a,b)=>b.raw-a.raw);
   const opinions=rest.filter(a=>a).length;
